@@ -1,0 +1,440 @@
+/* ============================================================
+   Rainbow Roll Snack — App Design System over Bootstrap 5
+   Palette & Typography aligned with Landing Page (Crumb theme)
+   ============================================================ */
+
+:root {
+  --cream:      #FBF4E6;
+  --cream-deep: #F4E7CE;
+  --butter:     #F3D79B;
+  --crust:      #5B3A22;
+  --crust-soft: #7A5233;
+  --bark:       #3A2617;
+  --berry:      #C1526A;
+  --berry-deep: #A23C54;
+  --sugar:      #FFFDF8;
+  --ink:        #33261C;
+  --ink-soft:   #6C5B4C;
+  --line:       #E6D6BC;
+  --gold:       #C79A4B;
+
+  --shadow-sm: 0 2px 10px rgba(58, 38, 23, .06);
+  --shadow-md: 0 14px 40px rgba(58, 38, 23, .12);
+
+  --radius:      18px;
+  --radius-lg:   24px;
+  --radius-pill: 999px;
+
+  --ff-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --ff-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+
+  --bs-body-font-family: var(--ff-body);
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--cream);
+  --bs-border-color: var(--line);
+}
+
+body {
+  font-family: var(--ff-body);
+  color: var(--ink);
+  background-color: var(--cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, .font-display {
+  font-family: var(--ff-display);
+  color: var(--crust);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.text-crust { color: var(--crust) !important; }
+.text-berry { color: var(--berry) !important; }
+.text-ink-soft { color: var(--ink-soft) !important; }
+.bg-cream { background-color: var(--cream) !important; }
+.bg-cream-deep { background-color: var(--cream-deep) !important; }
+.bg-sugar { background-color: var(--sugar) !important; }
+
+a {
+  color: var(--berry);
+  text-decoration: none;
+  transition: color .2s var(--ease);
+}
+a:hover {
+  color: var(--berry-deep);
+}
+
+/* ---------- Navbar ---------- */
+.rainbow-navbar {
+  background: rgba(251, 244, 230, .92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  padding: .65rem 0;
+}
+
+.rainbow-navbar .navbar-brand {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--crust);
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  white-space: nowrap;
+}
+.rainbow-navbar .navbar-brand:hover {
+  color: var(--crust);
+}
+
+.brand-mark.rainbow-mark {
+  background: linear-gradient(135deg, #f87171, #fbbf24, #34d399, #60a5fa, #a78bfa);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.rainbow-navbar .nav-link {
+  color: var(--bark);
+  font-weight: 500;
+  font-size: .95rem;
+  padding: .45rem .95rem;
+  border-radius: var(--radius-pill);
+  transition: all .2s var(--ease);
+}
+.rainbow-navbar .nav-link:hover {
+  color: var(--berry);
+  background: rgba(193, 82, 106, .08);
+}
+.rainbow-navbar .nav-link.active {
+  color: #fff;
+  background: var(--berry);
+  font-weight: 600;
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--sugar);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: .35rem .85rem;
+  font-size: .85rem;
+  color: var(--crust);
+  font-weight: 600;
+}
+.role-tag {
+  background: var(--butter);
+  color: var(--crust);
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: .15rem .55rem;
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Buttons ---------- */
+.btn-berry,
+.btn-crust,
+.btn-outline-crust,
+.btn-outline-berry {
+  font-family: var(--ff-body);
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  transition: all .22s var(--ease);
+}
+
+.btn-berry {
+  background-color: var(--berry);
+  border-color: var(--berry);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(193, 82, 106, .24);
+}
+.btn-berry:hover, .btn-berry:focus {
+  background-color: var(--berry-deep);
+  border-color: var(--berry-deep);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-crust {
+  background-color: var(--crust);
+  border-color: var(--crust);
+  color: var(--cream);
+}
+.btn-crust:hover, .btn-crust:focus {
+  background-color: var(--bark);
+  border-color: var(--bark);
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+
+.btn-outline-crust {
+  background-color: transparent;
+  border: 1.5px solid var(--crust);
+  color: var(--crust);
+}
+.btn-outline-crust:hover, .btn-outline-crust:focus {
+  background-color: var(--crust);
+  color: var(--cream);
+}
+
+.btn-outline-berry {
+  background-color: transparent;
+  border: 1.5px solid var(--berry);
+  color: var(--berry);
+}
+.btn-outline-berry:hover, .btn-outline-berry:focus {
+  background-color: var(--berry);
+  color: #fff;
+}
+
+/* ---------- Cards & Surfaces ---------- */
+.rainbow-card {
+  background: var(--sugar);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.rainbow-card-lg {
+  background: var(--sugar);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card {
+  background: var(--sugar);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+}
+.stat-card.accent {
+  background: linear-gradient(135deg, var(--sugar) 0%, var(--cream-deep) 100%);
+  border-color: var(--gold);
+}
+.stat-card .stat-label {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+  font-weight: 700;
+  margin-bottom: .4rem;
+}
+.stat-card .stat-value {
+  font-family: var(--ff-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--crust);
+  line-height: 1.15;
+}
+
+/* ---------- Product Cards ---------- */
+.product-item-card {
+  background: var(--sugar);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.product-item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.product-item-card .product-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--cream-deep);
+}
+.product-item-card .product-thumb-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--cream-deep);
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  color: var(--crust-soft);
+}
+
+/* ---------- Forms ---------- */
+.form-label {
+  font-weight: 600;
+  color: var(--crust);
+  font-size: .88rem;
+}
+
+.form-control, .form-select {
+  background-color: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  font-family: var(--ff-body);
+  padding: .58rem .9rem;
+}
+.form-control:focus, .form-select:focus {
+  background-color: #fff;
+  border-color: var(--berry);
+  box-shadow: 0 0 0 .2rem rgba(193, 82, 106, .16);
+  color: var(--ink);
+}
+
+/* ---------- Tables ---------- */
+.table-rainbow {
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--line);
+  margin-bottom: 0;
+}
+.table-rainbow thead th {
+  background-color: var(--cream-deep);
+  color: var(--crust);
+  font-weight: 700;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border-bottom: 1.5px solid var(--line);
+  padding: .85rem .9rem;
+  white-space: nowrap;
+}
+.table-rainbow tbody td {
+  padding: .85rem .9rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+.table-rainbow tbody tr:hover {
+  background-color: rgba(244, 231, 206, .35);
+}
+
+/* ---------- Badges ---------- */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .3rem .75rem;
+  border-radius: var(--radius-pill);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+.badge-po { background: var(--butter); color: var(--crust); }
+.badge-ready { background: #dff0d8; color: #2d5a27; }
+.badge-masuk { background: #fde2e4; color: var(--berry-deep); }
+.badge-proses { background: #fff3cd; color: #7c5800; }
+.badge-siap { background: #d1e7dd; color: #0f5132; }
+.badge-selesai { background: var(--cream-deep); color: var(--crust); }
+
+/* ---------- Tracker (Pelanggan Detail) ---------- */
+.order-tracker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .75rem;
+}
+@media (max-width: 767.98px) {
+  .order-tracker {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.tracker-step {
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: .9rem 1rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: .88rem;
+  font-weight: 600;
+}
+.tracker-step.active {
+  background: var(--berry);
+  border-color: var(--berry);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(193, 82, 106, .24);
+}
+.tracker-step .step-num {
+  display: block;
+  font-family: var(--ff-display);
+  font-size: 1.1rem;
+  margin-bottom: .15rem;
+}
+
+/* ---------- Alerts ---------- */
+.alert-rainbow-success {
+  background-color: #e6f3e2;
+  border: 1px solid #b9dbb0;
+  color: #264d1f;
+  border-radius: 14px;
+}
+.alert-rainbow-danger {
+  background-color: #fbe6ea;
+  border: 1px solid #ebb5c0;
+  color: #7d2336;
+  border-radius: 14px;
+}
+
+/* ---------- Auth Page ---------- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(243, 215, 155, .45), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(193, 82, 106, .16), transparent 45%),
+    var(--cream);
+}
+
+/* ---------- Eyebrow ---------- */
+.eyebrow-label {
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--berry);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.eyebrow-label::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--berry);
+  display: inline-block;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0;
+  color: var(--ink-soft);
+  font-size: .85rem;
+  background: rgba(244, 231, 206, .45);
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .rainbow-card, .rainbow-card-lg { box-shadow: none !important; border: 1px solid #ccc !important; }
+}
